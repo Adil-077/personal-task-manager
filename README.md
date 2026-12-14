@@ -3,6 +3,9 @@
 A lightweight, responsive task management web application built using **HTML, CSS, and vanilla JavaScript**. Organize daily tasks, track your progress, and manage completed work through a clean, dark-themed interface.
 
 **[Live Demo](https://adil-077.github.io/personal-task-manager/)** · **[GitHub Repository](https://github.com/Adil-077/personal-task-manager)**
+## Preview
+
+![Personal Task Manager Screenshot](screenshots/screenshot.png)
 
 ## Overview
 
