@@ -1,93 +1,144 @@
 # Personal Task Manager
 
-A complete, responsive task manager built with **plain HTML, CSS, and vanilla
-JavaScript** — no frameworks, no build step, no dependencies.
+A lightweight, responsive task management web application built using **HTML, CSS, and vanilla JavaScript**. Organize daily tasks, track your progress, and manage completed work through a clean, dark-themed interface.
+
+**[Live Demo](https://adil-077.github.io/personal-task-manager/)** · **[GitHub Repository](https://github.com/Adil-077/personal-task-manager)**
+
+## Overview
+
+Personal Task Manager is a browser-based application designed to make everyday task management simple and efficient. It provides task creation, editing, deletion, completion tracking, filtering, and persistent storage without requiring external frameworks or dependencies.
 
 ## Features
 
-- **Add** tasks (button or `Enter`), with validation (empty titles rejected, max 200 chars)
-- **Edit** tasks inline — via the Edit button or double-clicking the title;
-  `Enter` saves, `Esc` cancels
-- **Delete** individual tasks, or **Clear completed** in one click
-- **Mark complete/active** with an accessible checkbox toggle
-- **Filters:** All / Active / Completed, with live counts on each filter
-- **Persistence:** tasks are saved to `localStorage`
-  (key: `personal-task-manager-tasks-v1`) and restored on reload
-- **Progress bar** showing completion percentage and remaining tasks
-- **Dark, modern theme** with a subtle gradient background
-- **Fully responsive** — the layout stacks gracefully on mobile (full-width
-  add button, segmented filters, 40px+ tap targets)
-- **Accessible:** labels, `aria-pressed`/`aria-checked`/`progressbar` roles,
-  visible focus outlines, keyboard support, `prefers-reduced-motion` respected
-- **Safe:** task titles are always inserted with `textContent`, never as HTML,
-  so titles containing markup can't inject scripts
+- **Task Management:** Add, edit, delete, and complete tasks.
+- **Inline Editing:** Double-click a task title or use the Edit button. Press `Enter` to save or `Esc` to cancel.
+- **Task Filtering:** View All, Active, or Completed tasks with live counts.
+- **Progress Tracking:** Monitor completion percentage and remaining tasks through a progress bar.
+- **Persistent Storage:** Automatically saves tasks using browser `localStorage`.
+- **Responsive Design:** Adapts to desktop, tablet, and mobile screens.
+- **Dark UI:** Modern dark theme with a subtle gradient background.
+- **Keyboard Accessibility:** Keyboard interactions, visible focus indicators, and accessible controls.
+- **Input Validation:** Rejects empty task titles and limits titles to 200 characters.
+- **XSS Protection:** Uses `textContent` instead of unsafe HTML insertion for task titles.
 
-## Project structure
+## Tech Stack
 
-```
+| Technology | Purpose |
+|---|---|
+| HTML5 | Application structure |
+| CSS3 | Styling and responsive layout |
+| JavaScript (Vanilla) | Application logic and DOM manipulation |
+| localStorage | Browser-based data persistence |
+| Node.js | Running automated tests |
+
+## Project Structure
+
+```text
 task-manager/
-├── index.html          # Page markup: header, add form, filters, list, empty state
+├── index.html
 ├── css/
-│   └── style.css       # All styling: dark theme (CSS variables), layout, responsive rules
+│   └── style.css
 ├── js/
-│   └── app.js          # Task logic (pure functions) + DOM wiring/rendering
+│   └── app.js
 ├── tests/
-│   ├── app.test.js     # Unit tests for the pure logic (Node, no dependencies)
-│   └── dom.test.js     # DOM integration tests using a tiny built-in fake DOM
+│   ├── app.test.js
+│   └── dom.test.js
 └── README.md
 ```
 
-In `js/app.js` the logic is split in two layers:
+## Getting Started
 
-1. **Pure functions** — `addTask`, `toggleTask`, `editTask`, `deleteTask`,
-   `clearCompleted`, `filterTasks`, `countTasks`, `loadTasks`, `saveTasks`.
-   They never mutate their inputs and are exported for Node tests.
-2. **DOM wiring** — runs only in the browser: renders the list, handles
-   events, inline editing, and persistence.
+No installation, frameworks, or build tools are required.
 
-## How to run
+### Run locally
 
-No installation or build is needed. Either:
-
-**Option A — just open the file**
-
-Open `index.html` directly in your browser.
-
-**Option B — local web server (recommended)**
+1. Clone the repository:
 
 ```bash
-cd task-manager
+git clone https://github.com/Adil-077/personal-task-manager.git
+```
+
+2. Navigate into the project:
+
+```bash
+cd personal-task-manager
+```
+
+3. Start a local server:
+
+```bash
 python3 -m http.server 8000
-# then visit http://localhost:8000
 ```
 
-Any static server works (`npx serve`, `php -S localhost:8000`, VS Code Live
-Server, …).
+4. Open your browser at:
 
-> Note: tasks are stored per-browser-origin in `localStorage`, so they are
-> private to your machine/browser and persist between reloads. Clearing
-> browser site data removes them.
+```text
+http://localhost:8000
+```
 
-## Tests
+Alternatively, open `index.html` directly in your browser.
 
-Requires Node.js (any recent version). No packages to install:
+## Testing
+
+The project includes **27 automated tests** covering application logic and DOM integration.
+
+Run the unit tests:
 
 ```bash
-node tests/app.test.js   # 16 unit tests: logic, filters, storage edge cases
-node tests/dom.test.js   # 11 integration tests: add/edit/delete/toggle/filter
-                         # flows driven against the real index.html + app.js
+node tests/app.test.js
 ```
 
-The DOM tests build a minimal fake DOM from the actual `index.html`, load the
-real `js/app.js`, and simulate form submits, clicks, and key presses — so
-mismatches between the markup and the script fail the tests. They also cover
-corrupt/malformed `localStorage` data, storage failures, and HTML-injection
-safety of task titles.
+Run the DOM integration tests:
 
-## Customisation
+```bash
+node tests/dom.test.js
+```
 
-- **Colours/theme:** edit the CSS variables at the top of `css/style.css`
-  (`--bg`, `--accent`, `--success`, …).
-- **Storage key:** change `STORAGE_KEY` in `js/app.js`.
-- **Task limits:** the 200-character limit lives in `createTask`/`editTask`
-  in `js/app.js` (and the `maxlength` attributes in `index.html`).
+The tests cover:
+
+- Task creation, editing, deletion, and completion.
+- Filtering and task counts.
+- Local storage edge cases.
+- Malformed storage data and storage failures.
+- DOM interactions and keyboard events.
+- HTML-injection safety.
+
+No external testing packages are required.
+
+## Application Architecture
+
+The JavaScript application is organized into two layers:
+
+1. **Application Logic:** Pure functions handle task operations, filtering, counting, and storage. These functions avoid mutating their inputs and can be tested independently.
+2. **DOM Integration:** Handles rendering, user interactions, inline editing, keyboard events, and browser storage.
+
+This separation makes the application easier to test, maintain, and extend.
+
+## Data Storage
+
+Tasks are stored in the browser's `localStorage` under the key:
+
+```text
+personal-task-manager-tasks-v1
+```
+
+Data is stored separately for each browser origin. It persists across page reloads but is not synchronized between devices or users.
+
+## Future Improvements
+
+- Task deadlines and priority levels.
+- Search functionality.
+- Categories and task organization.
+- Cloud synchronization and user accounts.
+
+## Author
+
+**Arham Adil**
+
+B.Tech Computer Science and Engineering Student
+
+- GitHub: [@Adil-077](https://github.com/Adil-077)
+
+---
+
+*Built with HTML, CSS, and JavaScript.*
