@@ -36,7 +36,6 @@ Personal Task Manager is a browser-based application designed to make everyday t
 
 ## Project Structure
 
-```text
 task-manager/
 ├── index.html
 ├── css/
@@ -46,8 +45,9 @@ task-manager/
 ├── tests/
 │   ├── app.test.js
 │   └── dom.test.js
+├── screenshots/
+│   └── screenshot.png
 └── README.md
-```
 
 ## Getting Started
 
