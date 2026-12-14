@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A clean, modern dark-themed personal task manager. Add, edit, complete and filter tasks — saved locally in your browser." />
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="background" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="app-header">
+      <p class="eyebrow">Personal Task Manager</p>
+      <h1>Stay on top of<br />your day</h1>
+      <p class="subtitle">Add, edit and check off tasks. Everything is saved locally in your browser.</p>
+    </header>
+
+    <section class="card" aria-label="Task manager">
+      <!-- Add task -->
+      <form id="add-form" class="add-form" novalidate>
+        <label class="visually-hidden" for="task-input">Task description</label>
+        <input
+          id="task-input"
+          type="text"
+          placeholder="What needs to be done?"
+          maxlength="200"
+          autocomplete="off"
+          aria-describedby="form-error"
+        />
+        <button type="submit" class="btn btn-primary" id="add-btn">Add task</button>
+      </form>
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+
+      <!-- Filters -->
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
+            All <span class="count" id="count-all">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">
+            Active <span class="count" id="count-active">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">
+            Completed <span class="count" id="count-completed">0</span>
+          </button>
+        </div>
+        <button type="button" id="clear-completed" class="btn btn-ghost" hidden>Clear completed</button>
+      </div>
+
+      <!-- Progress -->
+      <div class="progress-wrap" id="progress-wrap" hidden>
+        <div class="progress-labels">
+          <span id="remaining-label">0 remaining</span>
+          <span id="progress-label">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Task completion progress"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Task list -->
+      <ul id="task-list" class="task-list" aria-label="Tasks"></ul>
+
+      <!-- Empty state -->
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon" aria-hidden="true">✓</div>
+        <h2 id="empty-title">No tasks yet</h2>
+        <p id="empty-text">Add your first task above to get started.</p>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p>Tip: double-click a task to edit it &middot; <kbd>Enter</kbd> saves &middot; <kbd>Esc</kbd> cancels</p>
+    </footer>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
